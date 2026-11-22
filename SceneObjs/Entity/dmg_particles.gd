@@ -27,10 +27,13 @@ func _process(delta: float) -> void:
 	_time += delta
 
 func _fly_off(delta : float) -> void:
-	var new_y_pos = _height.sample(_time/_lifetime) + get_parent().global_position.y
-	var new_x_pos = global_position.x + delta * _dir.x
-	var new_z_pos = global_position.z + delta * _dir.z
-	var new_size = _size_over_life.sample(_time/_lifetime)
-	global_position = Vector3(new_x_pos, new_y_pos, new_z_pos)
-	scale = Vector3(new_size, new_size, new_size)
+	if get_parent() == null:
+		queue_free()
+	else:
+		var new_y_pos = _height.sample(_time/_lifetime) + get_parent().global_position.y
+		var new_x_pos = global_position.x + delta * _dir.x
+		var new_z_pos = global_position.z + delta * _dir.z
+		var new_size = _size_over_life.sample(_time/_lifetime)
+		global_position = Vector3(new_x_pos, new_y_pos, new_z_pos)
+		scale = Vector3(new_size, new_size, new_size)
 	

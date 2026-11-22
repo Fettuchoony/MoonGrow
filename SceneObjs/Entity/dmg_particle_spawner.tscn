@@ -2,18 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp4j1cwoffky0" path="res://SceneObjs/Entity/dmg_particle_spawner.gd" id="1_0734k"]
 
-[sub_resource type="Curve" id="Curve_dxmh2"]
-_limits = [0.0, 3.0, 0.0, 1.0]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15174131, 2.3079848), 4.371559, 4.371559, 0, 0, Vector2(0.2860697, 2.7693284), 1.0763313, 1.0763313, 0, 0, Vector2(0.48507464, 2.967047), 0.0, 0.0, 0, 0, Vector2(0.6791045, 3), -1.5285169, -1.5285169, 0, 0, Vector2(0.86815923, 2.5716097), -6.8601284, -6.8601284, 0, 0, Vector2(0.9328359, 1.3358684), -49.67667, -49.67667, 0, 0, Vector2(0.9626866, 0.70975924), -19.870737, -19.870737, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 9
-
-[sub_resource type="Curve" id="Curve_0734k"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.061983466, 0.17977536), -0.5008869, -0.5008869, 0, 0, Vector2(0.24793388, 0.15730345), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 4
-
 [node name="DmgParticleSpawner" type="Node3D" unique_id=1533725901]
 script = ExtResource("1_0734k")
-height = SubResource("Curve_dxmh2")
-size_over_life = SubResource("Curve_0734k")
 spread_percent = 10.0
 metadata/_custom_type_script = "uid://dp4j1cwoffky0"

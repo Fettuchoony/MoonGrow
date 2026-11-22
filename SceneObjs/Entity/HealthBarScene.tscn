@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://hki2v445lsxp"]
+
+[ext_resource type="QuadMesh" uid="uid://xc11f1rcu6o1" path="res://SceneObjs/UI/HPBar.tres" id="1_ose84"]
+
+[node name="HealthBarScene" type="MeshInstance3D" unique_id=648694492]
+mesh = ExtResource("1_ose84")

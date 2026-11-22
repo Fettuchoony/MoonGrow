@@ -81,6 +81,7 @@ func change_health(delta: int) -> void:
 		queue_free()
 		pass
 	_health_bar.update_health_bar(health)
+	print(name, " hp: ", health)
 
 
 func apply_knockback(origin: Vector3, knockback_strength : float = 1.0) -> void:
@@ -112,6 +113,7 @@ func _setup_healthbar() -> void:
 
 func _setup_dmg_particles() -> void:
 	_dmg_particle_spawner = DmgParticleSpawner.new()
+	
 	add_child(_dmg_particle_spawner)
 	
 

@@ -8,6 +8,8 @@ class_name EnemySpawner extends Node3D
 ## How many enemies per sec TODO: replace with operating budget like ror2
 @export var _spawn_freq : float = 5.0
 
+@export var max_hp : int = 1
+
 @onready var time_since_last_spawn : float = 0.0
 
 @onready var _entities = get_tree().root.get_child(0).entities
@@ -29,5 +31,8 @@ func trigger() -> void:
 	var spawned_enemy = load(path).instantiate()
 	print(spawned_enemy)
 	time_since_last_spawn = 0.0
+	# TODO : Idk i dont really like setting the max_hp directly this way but init is annoying
+	spawned_enemy.health = max_hp
+	spawned_enemy.max_health = max_hp
 	_entities.add_child(spawned_enemy)
 	spawned_enemy.global_position = global_position
