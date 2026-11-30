@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dc047347gnkh2" path="res://SceneObjs/Environmental/energy_source.tscn" id="10_chges"]
 [ext_resource type="PackedScene" uid="uid://0x8uufyrcwad" path="res://SceneObjs/Entity/pickup_emmiter.tscn" id="10_daody"]
 [ext_resource type="PackedScene" uid="uid://hdq51qnyo6ae" path="res://Textures/Blender/LogFire.blend" id="10_rc1co"]
+[ext_resource type="Script" uid="uid://cdbsphku5dvwx" path="res://SceneObjs/Environmental/castle.gd" id="11_0re28"]
 [ext_resource type="PackedScene" uid="uid://c83dnwe7afdko" path="res://SceneObjs/Environmental/RockWall1.tscn" id="11_jjgha"]
 [ext_resource type="Script" uid="uid://dxme07nhdrpmn" path="res://SceneObjs/UI/Scripts/menu_func.gd" id="11_krkgy"]
 [ext_resource type="PackedScene" uid="uid://ccguxx12dl1bh" path="res://SceneObjs/Environmental/underworld_environment.tscn" id="11_lqwkv"]
@@ -381,6 +382,24 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
+[node name="CastleHealthBar" type="Control" parent="Menus" unique_id=313947986]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="Menus/CastleHealthBar" unique_id=123103350]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+scale = Vector2(10, 1)
+color = Color(0, 0, 0, 1)
+
 [node name="CurrentLevel" type="Node3D" parent="." unique_id=909279468]
 
 [node name="MainTestScene" type="Node3D" parent="CurrentLevel" unique_id=869491980 groups=["levels"]]
@@ -436,6 +455,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 451.66306, 1.9703879, 479.344
 
 [node name="Castle" type="Node3D" parent="CurrentLevel/MainTestScene/Objects/Entities" unique_id=922610502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.79196, 0, 233.07907)
+script = ExtResource("11_0re28")
 
 [node name="LogFire" parent="CurrentLevel/MainTestScene/Objects/Entities/Castle" unique_id=1410614136 instance=ExtResource("10_rc1co")]
 

@@ -8,16 +8,17 @@ var _dmg_particle_spawner : Node3D
 var _navigation_agent: NavigationAgent3D
 var _health_bar : HealthBar
 
-@onready var time : float = 0
-@onready var health_sprite_timer : float = 0
-@onready var heart_module_scene = preload("res://SceneObjs/UI/Scenes/HeartModule.tscn")
+@onready var _time : float = 0
+@onready var _health_sprite_timer : float = 0
+@onready var _heart_module_scene = preload("res://SceneObjs/UI/Scenes/HeartModule.tscn")
 @onready var _enemy_phys_mat : PhysicsMaterial = preload("res://SceneObjs/Entity/Enemies/enemy_phys_mat.tres")
-@onready var time_since_target_update : float = 0
-@onready var time_since_last_hop : float = 0
-@onready var player : CharacterBody3D = get_tree().root.get_child(0).find_child("MainPlayer")
-@onready var player_cam : Camera3D = get_tree().root.get_child(0).find_child("Camera3D")
-@onready var castle : Node3D = get_parent().find_child("Castle")
-@onready var path_length : float = 0
+@onready var _time_since_target_update : float = 0
+@onready var _time_since_last_hop : float = 0
+@onready var _player : CharacterBody3D = get_tree().root.get_child(0).find_child("MainPlayer")
+@onready var _player_cam : Camera3D = get_tree().root.get_child(0).find_child("Camera3D")
+@onready var _castle : Node3D = get_parent().find_child("Castle")
+@onready var _path_length : float = 0
+@onready var _current_target : Node3D = _player
 
 # Set by the enemy
 @onready var loot_table : Dictionary[Item, float]
@@ -26,12 +27,15 @@ var _health_bar : HealthBar
 @export var max_health : int = 10
 @export var movement_speed: float = 3.0
 @export var health_bar_y_pos : float = 0
+@export var attack_range : float = 3.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#_init_healthbar()
 	physics_material_override = _enemy_phys_mat
 	collision_layer = 4
+	contact_monitor = true
+	collision_mask = 4097
 	_setup_healthbar()
 	_setup_dmg_particles()
 	_setup_navigation()
@@ -46,9 +50,10 @@ func _physics_process(delta: float) -> void:
 	_adjust_target()
 	#_update_healthbar()
 	_update_navigation()
-	time += delta
-	health_sprite_timer += delta
-	time_since_target_update += delta
+	_dmg_check()
+	_time += delta
+	_health_sprite_timer += delta
+	_time_since_target_update += delta
 	
 #func _on_velocity_computed(safe_velocity: Vector3):
 	#linear_velocity = safe_velocity
@@ -56,16 +61,19 @@ func _physics_process(delta: float) -> void:
 # Determines pathfinding behaviour of enemy
 func _adjust_target() -> void :
 	# Readjust path of enemies and updates length for the turrets to use to determine order
-	if _navigation_agent != null && time_since_target_update > REFRESH_FREQUENCY:
-		_navigation_agent.set_target_position(castle.global_position)
-		time_since_target_update = 0
-		path_length = _navigation_agent.get_path_length()
+	# FOR CASTLE READJUSTMENT
+	if _navigation_agent != null && _time_since_target_update > REFRESH_FREQUENCY:
+		_current_target = _castle
+	
+	_navigation_agent.set_target_position(_current_target.global_position)
+	_time_since_target_update = 0
+	_path_length = _navigation_agent.get_path_length()
 
 
 
 func enable_info() -> void:
 	_health_bar.visible = true
-	health_sprite_timer = 0
+	_health_sprite_timer = 0
 
 
 func change_health(delta: int) -> void:
@@ -121,3 +129,17 @@ func _setup_navigation() -> void:
 	_navigation_agent = NavigationAgent3D.new()
 	add_child(_navigation_agent)
 	#_navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
+
+# Handles player and castle damage
+# TODO: add the player side of the damage calculation/ animation
+func _dmg_check() -> void:
+	# Castle condition TODO: Make them actually attack not just dissapear
+	if _castle.global_position.distance_squared_to(global_position) <= attack_range*attack_range:
+		attack(_castle)
+	# Player Condition
+	if _player.global_position.distance_squared_to(global_position) <= attack_range*attack_range:
+		attack(_player)
+
+# Handles attack animation / spawns like projectiles
+func attack(target: Node3D):
+	printerr("Attack function for: " + name + " not overrode")

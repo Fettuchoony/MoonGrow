@@ -8,10 +8,9 @@ static var HOP_INTENSITY : float = 4
 @export var charge_attack_radius: float = 5
 @export var chargeup_time : float = 5
 
-@onready var charge : float = 0
-@onready var slime_scale : Vector3 = scale
-# Lets the slime do its animation even after player is flung outside its radius
-@onready var temp_radius : float = charge_attack_radius
+@onready var _charging_up : bool = false
+@onready var _charge : float = 0
+@onready var _original_slime_scale : Vector3 = scale
 
 func _ready() -> void:
 	health_bar_y_pos = 1.2
@@ -20,34 +19,17 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super(delta)
 	_slime_movement(delta)
+	if _charging_up: _attack_animation(delta)
 
-	## Initiate charge attack, probably will be removed idk
-	#if (dist_to_target < temp_radius):
-		#temp_radius = 99999
-		#time_since_last_hop = HOP_FREQUENCY - chargeup_time
-		##first half of the chargeup
-		#if charge < chargeup_time:
-			## This is a formula for a gaussian curve-like graph
-			#var factor : float = charge_attack_radius * exp(-30 * pow(charge - (chargeup_time/2), 2)) + 1
-			## Scale slime
-			#scale = factor * slime_scale
-			#charge += delta
-			## Shift health bar, undo scaling
-		#else:
-			#charge = 0
-			## Reset health y pos
-			## Reset activation radius of slime charge
-			#temp_radius = charge_attack_radius
-			#slime_scale = Vector3(1, 1, 1)
-			#scale = Vector3(1,1,1)
+	
 
 func _slime_movement(delta : float) -> void:
 	# Update timers
-	time_since_last_hop += delta
+	_time_since_last_hop += delta
 	#look_at(player.global_position)
 	rotation.x = 0
 	rotation.z = 0
-	if health_sprite_timer > HEALTH_SHOW_TIME:
+	if _health_sprite_timer > HEALTH_SHOW_TIME:
 		pass
 		# TODO: update health gui move to enemy class
 		#health_gui_update(6, 10)
@@ -59,15 +41,31 @@ func _slime_movement(delta : float) -> void:
 	
 	var next_path_position: Vector3 = _navigation_agent.get_next_path_position()
 	var new_dir: Vector3 = (global_position.direction_to(next_path_position)).normalized()
-	var dist_to_target : float = global_position.distance_to(player.global_position)
+	var dist_to_target : float = global_position.distance_to(_player.global_position)
 	
 	var next_path_pos = _navigation_agent.get_next_path_position()
 	var focus_point = Vector3(next_path_pos.x, global_position.y, next_path_pos.z)
 	look_at(focus_point + Vector3(0.1, 0, 0))
 	
-	if time_since_last_hop > HOP_FREQUENCY:
+	if _time_since_last_hop > HOP_FREQUENCY:
 		# Cancel any charging if player leaves radius
-		charge = 0
+		_charge = 0
 		new_dir.y = 1
 		apply_impulse(HOP_INTENSITY * new_dir)
-		time_since_last_hop = 0
+		_time_since_last_hop = 0
+
+# Nothing complicated here as the slime is just an expandig sphere
+func attack(target: Node3D) -> void:
+	if !_charging_up: _charging_up = true
+
+func _attack_animation(delta : float) -> void:
+	#var _dist_to_target = _current_target.global_position.distance_to(global_position)
+	# This is a formula for a gaussian curve-like graph
+	var factor : float = charge_attack_radius * exp(-30.0 * pow(_charge - (chargeup_time/2.0), 2.0)) + 1.0
+	# Scale slime
+	scale = factor * _original_slime_scale
+	print(pow(2.0, -pow(_charge - (chargeup_time/2.0), 2.0)))
+	_charge += delta
+	if _charge > chargeup_time:
+		_charge = 0 
+		_charging_up = false
