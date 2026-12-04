@@ -5,8 +5,8 @@ static var HOP_FREQUENCY : float = 2
 static var HOP_INTENSITY : float = 4
 
 
-@export var charge_attack_radius: float = 5
-@export var chargeup_time : float = 5
+@export var charge_attack_radius: float = 2.0
+@export var chargeup_time : float = 0.5
 
 @onready var _charging_up : bool = false
 @onready var _charge : float = 0
@@ -47,12 +47,11 @@ func _slime_movement(delta : float) -> void:
 	var focus_point = Vector3(next_path_pos.x, global_position.y, next_path_pos.z)
 	look_at(focus_point + Vector3(0.1, 0, 0))
 	
-	if _time_since_last_hop > HOP_FREQUENCY:
-		# Cancel any charging if player leaves radius
-		_charge = 0
-		new_dir.y = 1
-		apply_impulse(HOP_INTENSITY * new_dir)
-		_time_since_last_hop = 0
+	#if _time_since_last_hop > HOP_FREQUENCY:
+		## Cancel any charging if player leaves radius
+		#new_dir.y = 1
+		#apply_impulse(HOP_INTENSITY * new_dir)
+		#_time_since_last_hop = 0
 
 # Nothing complicated here as the slime is just an expandig sphere
 func attack(target: Node3D) -> void:
@@ -61,7 +60,7 @@ func attack(target: Node3D) -> void:
 func _attack_animation(delta : float) -> void:
 	#var _dist_to_target = _current_target.global_position.distance_to(global_position)
 	# This is a formula for a gaussian curve-like graph
-	var factor : float = charge_attack_radius * exp(-30.0 * pow(_charge - (chargeup_time/2.0), 2.0)) + 1.0
+	var factor : float = charge_attack_radius * pow(2.0, -pow(_charge - (chargeup_time/2.0), 2.0)) 
 	# Scale slime
 	scale = factor * _original_slime_scale
 	print(pow(2.0, -pow(_charge - (chargeup_time/2.0), 2.0)))

@@ -8,7 +8,6 @@
 text = "
 "
 script = ExtResource("1_hruoh")
-launch_strength = 10.0
 metadata/_custom_type_script = "uid://bpjp041k2fkwq"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1196435177]

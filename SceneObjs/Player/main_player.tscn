@@ -141,10 +141,10 @@ script = ExtResource("4_8nehc")
 metadata/_edit_use_anchors_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PlayerGUI/Health" unique_id=1891740454]
-layout_direction = 2
 layout_mode = 1
 offset_right = 56.0
 offset_bottom = 16.0
+layout_direction = 2
 
 [node name="H1" parent="PlayerGUI/Health/HBoxContainer" unique_id=2028691687 instance=ExtResource("5_qdpit")]
 layout_mode = 2

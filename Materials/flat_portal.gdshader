@@ -180,45 +180,45 @@ void fragment() {
     float nearest_portal_distance = 1e20;
 
     // Each portal is tested with its own transform and bounds.
-    for (int i = 0; i < PORTAL_COUNT_SHADER_MAX; i++) {
-        if (i >= active_portals) {
-            break;
-        }
+    // for (int i = 0; i < PORTAL_COUNT_SHADER_MAX; i++) {
+    //     if (i >= active_portals) {
+    //         break;
+    //     }
 
-        vec3 normal = portal_norms[i];
-        vec3 right = portal_rights[i];
-        vec3 up = portal_ups[i];
+    //     vec3 normal = portal_norms[i];
+    //     vec3 right = portal_rights[i];
+    //     vec3 up = portal_ups[i];
 
-        if (length(normal) < 0.00001
-            || length(right) < 0.00001
-            || length(up) < 0.00001) {
-            continue;
-        }
+    //     if (length(normal) < 0.00001
+    //         || length(right) < 0.00001
+    //         || length(up) < 0.00001) {
+    //         continue;
+    //     }
 
-        vec3 intersection;
-        float distance_to_portal;
+    //     vec3 intersection;
+    //     float distance_to_portal;
 
-        if (ray_hits_portal(
-            ray_origin,
-            ray_direction,
-            portal_positions[i],
-            normal,
-            right,
-            up,
-            portal_half_size,
-            intersection,
-            distance_to_portal
-        )) {
-            // Only portals closer than this terrain fragment count.
-            if (
-                distance_to_portal < fragment_distance
-                && distance_to_portal < nearest_portal_distance
-            ) {
-                nearest_portal_distance = distance_to_portal;
-                through_portal = true;
-            }
-        }
-    }
+    //     if (ray_hits_portal(
+    //         ray_origin,
+    //         ray_direction,
+    //         portal_positions[i],
+    //         normal,
+    //         right,
+    //         up,
+    //         portal_half_size,
+    //         intersection,
+    //         distance_to_portal
+    //     )) {
+    //         // Only portals closer than this terrain fragment count.
+    //         if (
+    //             distance_to_portal < fragment_distance
+    //             && distance_to_portal < nearest_portal_distance
+    //         ) {
+    //             nearest_portal_distance = distance_to_portal;
+    //             through_portal = true;
+    //         }
+    //     }
+    // }
 
 	bool visible = (same_dimension && !through_portal)
 	    || (!same_dimension && through_portal);

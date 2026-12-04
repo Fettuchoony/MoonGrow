@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://djd43huil28ek"]
+[gd_scene format=5 uid="uid://djd43huil28ek"]
 
 [ext_resource type="Script" uid="uid://cwaotb5uesmhl" path="res://SceneObjs/Environmental/root.gd" id="1_pd85l"]
 [ext_resource type="PackedScene" uid="uid://b4dij2k61xbs8" path="res://SceneObjs/Player/main_player.tscn" id="2_2mr28"]
@@ -19,7 +19,6 @@
 [ext_resource type="Script" uid="uid://dxme07nhdrpmn" path="res://SceneObjs/UI/Scripts/menu_func.gd" id="11_krkgy"]
 [ext_resource type="PackedScene" uid="uid://ccguxx12dl1bh" path="res://SceneObjs/Environmental/underworld_environment.tscn" id="11_lqwkv"]
 [ext_resource type="PackedScene" uid="uid://d3m5qmeybqvho" path="res://SceneObjs/Environmental/test_course.tscn" id="12_8h4ja"]
-[ext_resource type="Texture2D" uid="uid://bok63sp5licm0" path="res://Textures/Extracted/Grass.png" id="15_0re28"]
 [ext_resource type="PackedScene" uid="uid://dky5nnvlfq6v2" path="res://SceneObjs/Entity/pickup.tscn" id="16_1rx3v"]
 [ext_resource type="PackedScene" uid="uid://domrdju2hj6i3" path="res://SceneObjs/Player/PlayerSpawner.tscn" id="16_4q64u"]
 
@@ -45,280 +44,37 @@ metadata/__load_path__ = "res://addons/zylann.hterrain/hterrain.gd"
 script = SubResource("GDScript_6sp1y")
 
 [sub_resource type="GDScript" id="GDScript_h11e0"]
-script/source = "@tool
-extends Resource
-
-const MODE_TEXTURES = 0
-const MODE_TEXTURE_ARRAYS = 1
-const MODE_COUNT = 2
-
-const _mode_names = [\"Textures\", \"TextureArrays\"]
-
-const SRC_TYPE_ALBEDO = 0
-const SRC_TYPE_BUMP = 1
-const SRC_TYPE_NORMAL = 2
-const SRC_TYPE_ROUGHNESS = 3
-const SRC_TYPE_COUNT = 4
-
-const _src_texture_type_names = [\"albedo\", \"bump\", \"normal\", \"roughness\"]
-
-# Ground texture types (used by the terrain system)
-const TYPE_ALBEDO_BUMP = 0
-const TYPE_NORMAL_ROUGHNESS = 1
-const TYPE_COUNT = 2
-
-const _texture_type_names = [\"albedo_bump\", \"normal_roughness\"]
-
-const _type_to_src_types = [
-	[SRC_TYPE_ALBEDO, SRC_TYPE_BUMP],
-	[SRC_TYPE_NORMAL, SRC_TYPE_ROUGHNESS]
-]
-
-const _src_default_color_codes = [
-	\"#ff000000\",
-	\"#ff888888\",
-	\"#ff8888ff\",
-	\"#ffffffff\"
-]
-
-# TODO We may get rid of modes in the future, and only use TextureArrays.
-# It exists for now for backward compatibility, but it makes the API a bit confusing
-var _mode := MODE_TEXTURES
-# [type][slot] -> StreamTexture or TextureArray
-var _textures := [[], []]
-
-
-static func get_texture_type_name(tt: int) -> String:
-	return _texture_type_names[tt]
-
-
-static func get_source_texture_type_name(tt: int) -> String:
-	return _src_texture_type_names[tt]
-
-
-static func get_source_texture_default_color_code(tt: int) -> String:
-	return _src_default_color_codes[tt]
-
-
-static func get_import_mode_name(mode: int) -> String:
-	return _mode_names[mode]
-
-
-static func get_src_types_from_type(t: int) -> Array:
-	return _type_to_src_types[t]
-
-
-static func get_max_slots_for_mode(mode: int) -> int:
-	match mode:
-		MODE_TEXTURES:
-			# This is a legacy mode, where shaders can only have up to 4
-			return 4
-		MODE_TEXTURE_ARRAYS:
-			# Will probably be lifted some day
-			return 16
-	return 0
-
-
-func _get_property_list() -> Array:
-	return [
-		{
-			\"name\": \"mode\",
-			\"type\": TYPE_INT,
-			\"usage\": PROPERTY_USAGE_STORAGE
-		},
-		{
-			\"name\": \"textures\",
-			\"type\": TYPE_ARRAY,
-			\"usage\": PROPERTY_USAGE_STORAGE
-		}
-	]
-
-
-func _get(key: StringName):
-	if key == &\"mode\":
-		return _mode
-	if key == &\"textures\":
-		return _textures
-
-
-func _set(key: StringName, value):
-	if key == &\"mode\":
-		# Not using set_mode() here because otherwise it could reset stuff set before...
-		_mode = value
-	if key == &\"textures\":
-		_textures = value
-
-
-func get_slots_count() -> int:
-	if _mode == MODE_TEXTURES:
-		return get_texture_count()
-
-	elif _mode == MODE_TEXTURE_ARRAYS:
-		# TODO What if there are two texture arrays of different size?
-		var texarray : TextureLayered = _textures[TYPE_ALBEDO_BUMP][0]
-		if texarray == null:
-			texarray = _textures[TYPE_NORMAL_ROUGHNESS][0]
-			if texarray == null:
-				return 0
-		return texarray.get_layers()
-
-	else:
-		assert(false)
-		return 0
-
-
-func get_texture_count() -> int:
-	var texs = _textures[TYPE_ALBEDO_BUMP]
-	return len(texs)
-
-
-func get_texture(slot_index: int, ground_texture_type: int) -> Texture2D:
-	if _mode == MODE_TEXTURE_ARRAYS:
-		# Can't get a single texture at once
-		return null
-
-	elif _mode == MODE_TEXTURES:
-		var texs = _textures[ground_texture_type]
-		if slot_index >= len(texs):
-			return null
-		return texs[slot_index]
-
-	else:
-		assert(false)
-		return null
-
-
-func set_texture(slot_index: int, ground_texture_type: int, texture: Texture2D):
-	assert(_mode == MODE_TEXTURES)
-	var texs = _textures[ground_texture_type]
-	if texs[slot_index] != texture:
-		texs[slot_index] = texture
-		emit_changed()
-
-
-func get_texture_array(ground_texture_type: int) -> TextureLayered:
-	if _mode != MODE_TEXTURE_ARRAYS:
-		return null
-	var texs = _textures[ground_texture_type]
-	return texs[0]
-
-
-func set_texture_array(ground_texture_type: int, texarray: TextureLayered):
-	assert(_mode == MODE_TEXTURE_ARRAYS)
-	var texs = _textures[ground_texture_type]
-	if texs[0] != texarray:
-		texs[0] = texarray
-		emit_changed()
-
-
-# TODO This function only exists because of a flaw in UndoRedo
-# See https://github.com/godotengine/godot/issues/36895
-func set_texture_null(slot_index: int, ground_texture_type: int):
-	set_texture(slot_index, ground_texture_type, null)
-
-
-# TODO This function only exists because of a flaw in UndoRedo
-# See https://github.com/godotengine/godot/issues/36895
-func set_texture_array_null(ground_texture_type: int):
-	set_texture_array(ground_texture_type, null)
-
-
-func get_mode() -> int:
-	return _mode
-
-
-func set_mode(mode: int):
-	# This effectively clears slots
-	_mode = mode
-	clear()
-
-
-func clear():
-	match _mode:
-		MODE_TEXTURES:
-			for type in TYPE_COUNT:
-				_textures[type] = []
-		MODE_TEXTURE_ARRAYS:
-			for type in TYPE_COUNT:
-				_textures[type] = [null]
-		_:
-			assert(false)
-	emit_changed()
-
-
-func insert_slot(i: int) -> int:
-	assert(_mode == MODE_TEXTURES)
-	if i == -1:
-		i = get_texture_count()
-	for type in TYPE_COUNT:
-		_textures[type].insert(i, null)
-	emit_changed()
-	return i
-
-
-func remove_slot(i: int):
-	assert(_mode == MODE_TEXTURES)
-	if i == -1:
-		i = get_slots_count() - 1
-	for type in TYPE_COUNT:
-		_textures[type].remove_at(i)
-	emit_changed()
-
-
-func has_any_textures() -> bool:
-	for type in len(_textures):
-		var texs = _textures[type]
-		for i in len(texs):
-			if texs[i] != null:
-				return true
-	return false
-
-
-#func set_textures(textures: Array):
-#	_textures = textures
-
-
-# Cannot type hint because it would cause circular dependency
-#func migrate_from_1_4(terrain):
-#	var textures := []
-#	for type in TYPE_COUNT:
-#		textures.append([])
-#	
-#	if terrain.is_using_texture_array():
-#		for type in TYPE_COUNT:
-#			var tex : TextureArray = terrain.get_ground_texture_array(type)
-#			textures[type] = [tex]
-#		_mode = MODE_TEXTURE_ARRAYS
-#		
-#	else:
-#		for index in terrain.get_max_ground_texture_slot_count():
-#			for type in TYPE_COUNT:
-#				var tex : Texture = terrain.get_ground_texture(type, index)
-#				textures[type].append(tex)
-#		_mode = MODE_TEXTURES
-#	
-#	_textures = textures
-"
 
 [sub_resource type="Resource" id="Resource_voc4d"]
 script = SubResource("GDScript_h11e0")
-mode = 0
-textures = [[ExtResource("15_0re28")], [null]]
 
 [sub_resource type="PackedScene" id="PackedScene_1m6ax"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
-"names": PackedStringArray("CampLevel", "Node3D", "NavigationRegion3D", "NavigationRegion3D", "HTerrain", "Node3D", "script", "centered", "_terrain_data", "chunk_size", "collision_enabled", "collision_layer", "collision_mask", "shader_type", "custom_shader", "custom_globalmap_shader", "texture_set", "render_layers", "cast_shadow", "shader_params/u_ground_uv_scale", "shader_params/u_depth_blending", "shader_params/u_triplanar", "shader_params/u_tile_reduction", "metadata/_custom_type_script", "PlayerSpawner", "transform"),
-"node_count": 4,
-"node_ids": PackedInt32Array(281887860, 314059014, 496100728, 308408087),
-"node_paths": [NodePath("."), NodePath("./NavigationRegion3D"), NodePath(".")],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 3, 2, -1, 0, 0, 1073741825, 0, 5, 4, -1, 18, 6, 0, 7, 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 13, 7, 14, 8, 15, 9, 16, 10, 17, 11, 18, 12, 19, 13, 20, 14, 21, 15, 22, 16, 23, 17, 0, 1073741826, 0, 2147483647, 24, 18, 1, 25, 19, 0),
-"variants": [SubResource("Resource_alcfi"), true, SubResource("Resource_krkgy"), 32, true, 1, 1, "Classic4Lite", null, null, SubResource("Resource_voc4d"), 1, 1, 20, true, null, null, "uid://dm7atgmn4nyu2", ExtResource("16_4q64u"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8592882, 0)],
-"version": 3
-}
+[node name="CampLevel" type="Node3D" unique_id=281887860]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=314059014]
+
+[node name="HTerrain" type="Node3D" parent="NavigationRegion3D" unique_id=496100728]
+script = SubResource("Resource_alcfi")
+centered = true
+_terrain_data = SubResource("Resource_krkgy")
+chunk_size = 32
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_voc4d")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = null
+shader_params/u_tile_reduction = null
+metadata/_custom_type_script = "uid://dm7atgmn4nyu2"
+
+[node name="PlayerSpawner" parent="." unique_id=308408087 instance=ExtResource("16_4q64u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8592882, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r0du0"]
 
@@ -328,6 +84,8 @@ _bundled = {
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_8fx6v"]
+
+[resource]
 
 [node name="MainScene" type="Node3D" unique_id=1688291202]
 script = ExtResource("1_pd85l")
@@ -371,9 +129,9 @@ metadata/_tab_index = 0
 
 [node name="HFlowContainer" type="GridContainer" parent="Menus/MenuInv/Inventory" unique_id=905268427]
 texture_filter = 1
-layout_direction = 2
 layout_mode = 2
 size_flags_vertical = 4
+layout_direction = 2
 columns = 10
 metadata/_edit_use_anchors_ = true
 
@@ -527,8 +285,69 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0656404, 43.005783, 6.24574
 
 [node name="PickupEmmiter" parent="." unique_id=1229295387 instance=ExtResource("10_daody")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0656404, 8.80727, 53.169853)
-target = Object(Sprite3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0656404, 43.005783, 6.245742),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"layers":1,"sorting_offset":0.0,"sorting_use_aabb_center":true,"material_override":null,"material_overlay":null,"transparency":0.0,"cast_shadow":1,"extra_cull_margin":0.0,"custom_aabb":AABB(0, 0, 0, 0, 0, 0),"lod_bias":1.0,"ignore_occlusion_culling":false,"gi_mode":1,"gi_lightmap_texel_scale":1.0,"visibility_range_begin":0.0,"visibility_range_begin_margin":0.0,"visibility_range_end":0.0,"visibility_range_end_margin":0.0,"visibility_range_fade_mode":0,"centered":true,"offset":Vector2(0, 0),"flip_h":false,"flip_v":false,"modulate":Color(1, 1, 1, 1),"pixel_size":0.05,"axis":2,"billboard":0,"transparent":true,"shaded":false,"double_sided":true,"no_depth_test":false,"fixed_size":false,"alpha_cut":0,"alpha_scissor_threshold":0.5,"alpha_hash_scale":1.0,"alpha_antialiasing_mode":0,"alpha_antialiasing_edge":0.0,"texture_filter":0,"render_priority":0,"texture":Resource("res://Textures/Extracted/PlaceholderItem.png"),"hframes":1,"vframes":1,"frame":0,"region_enabled":false,"region_rect":Rect2(0, 0, 0, 0),"script":Resource("res://SceneObjs/Entity/pickup.gd"),"mag_strength":null,"metadata/_custom_type_script":"uid://4nnb7u70d5fw")
-
+target = Object(Sprite3D,
+"unique_name_in_owner": false,
+"process_mode": 0,
+"process_priority": 0,
+"process_physics_priority": 0,
+"process_thread_group": 0,
+"physics_interpolation_mode": 0,
+"auto_translate_mode": 0,
+"editor_description": "",
+"transform": Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0656404, 43.005783, 6.245742),
+"rotation_edit_mode": 0,
+"rotation_order": 2,
+"top_level": false,
+"visible": true,
+"visibility_parent": NodePath(""),
+"layers": 1,
+"sorting_offset": 0.0,
+"sorting_use_aabb_center": true,
+"material_override": null,
+"material_overlay": null,
+"transparency": 0.0,
+"cast_shadow": 1,
+"extra_cull_margin": 0.0,
+"custom_aabb": AABB(0, 0, 0, 0, 0, 0),
+"lod_bias": 1.0,
+"ignore_occlusion_culling": false,
+"gi_mode": 1,
+"gi_lightmap_texel_scale": 1.0,
+"visibility_range_begin": 0.0,
+"visibility_range_begin_margin": 0.0,
+"visibility_range_end": 0.0,
+"visibility_range_end_margin": 0.0,
+"visibility_range_fade_mode": 0,
+"centered": true,
+"offset": Vector2(0, 0),
+"flip_h": false,
+"flip_v": false,
+"modulate": Color(1, 1, 1, 1),
+"pixel_size": 0.05,
+"axis": 2,
+"billboard": 0,
+"transparent": true,
+"shaded": false,
+"double_sided": true,
+"no_depth_test": false,
+"fixed_size": false,
+"alpha_cut": 0,
+"alpha_scissor_threshold": 0.5,
+"alpha_hash_scale": 1.0,
+"alpha_antialiasing_mode": 0,
+"alpha_antialiasing_edge": 0.0,
+"texture_filter": 0,
+"render_priority": 0,
+"texture": Resource("res://Textures/Extracted/PlaceholderItem.png"),
+"hframes": 1,
+"vframes": 1,
+"frame": 0,
+"region_enabled": false,
+"region_rect": Rect2(0, 0, 0, 0),
+"script": Resource("res://SceneObjs/Entity/pickup.gd"),
+"mag_strength": null,
+"metadata/_custom_type_script": "uid://4nnb7u70d5fw"
+)
 
 [connection signal="pause_menu" from="MainPlayer" to="Menus" method="_on_main_player_pause_menu"]
 

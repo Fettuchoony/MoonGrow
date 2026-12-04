@@ -1,9 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d26hoimwihagw"]
 
-[ext_resource type="Script" uid="uid://jjavpn0d8u4s" path="res://SceneObjs/Environmental/scene_manager.gd" id="1_4mwpp"]
+[ext_resource type="Script" uid="uid://exycttr6jbdy" path="res://SceneObjs/Environmental/scene_manager.gd" id="1_4mwpp"]
 [ext_resource type="Texture2D" uid="uid://bok63sp5licm0" path="res://Textures/Extracted/Grass.png" id="2_mbpo7"]
 [ext_resource type="PackedScene" uid="uid://2yhpf2hyn0t2" path="res://SceneObjs/Environmental/test_loading_zone.tscn" id="3_bb3p3"]
-[ext_resource type="Script" uid="uid://blhywroidpww" path="res://SceneObjs/Environmental/loading_zone_master.gd" id="4_f8vkd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvxgx"]
 albedo_texture = ExtResource("2_mbpo7")
@@ -27,6 +26,5 @@ mesh = SubResource("QuadMesh_74i23")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1466834149]
 shape = SubResource("ConcavePolygonShape3D_d1621")
 
-[node name="TestLoadingZone" type="StaticBody3D" parent="." unique_id=1947763932 groups=["loading_masters"] instance=ExtResource("3_bb3p3")]
+[node name="TestLoadingZone" parent="." unique_id=1947763932 instance=ExtResource("3_bb3p3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.442702, 2.0274482, 0)
-script = ExtResource("4_f8vkd")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bre8dvvlvami"]
 
 [ext_resource type="Texture2D" uid="uid://bok63sp5licm0" path="res://Textures/Extracted/Grass.png" id="1_0ug5b"]
-[ext_resource type="Script" uid="uid://jjavpn0d8u4s" path="res://SceneObjs/Environmental/scene_manager.gd" id="1_74i23"]
+[ext_resource type="Script" uid="uid://exycttr6jbdy" path="res://SceneObjs/Environmental/scene_manager.gd" id="1_74i23"]
 [ext_resource type="PackedScene" uid="uid://2yhpf2hyn0t2" path="res://SceneObjs/Environmental/test_loading_zone.tscn" id="2_xvxgx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvxgx"]

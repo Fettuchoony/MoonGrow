@@ -14,9 +14,8 @@ albedo_color = Color(0.13725491, 1, 1, 0.19215687)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ng3ge"]
 size = Vector3(5, 5, 5)
 
-[node name="FlatPortalProto" type="Node3D" unique_id=1328800931 node_paths=PackedStringArray("objects_root") groups=["portals"]]
+[node name="FlatPortalProto" type="Node3D" unique_id=1328800931 groups=["portals"]]
 script = ExtResource("1_3cfu6")
-objects_root = NodePath("")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=884013102]
 visible = false

@@ -8,7 +8,7 @@ data = PackedVector3Array(0.96879995, 0.3769, -0.98749995, 1, 0, -1, 1.125, 0, -
 [node name="Untitled" unique_id=1195989795 instance=ExtResource("1_r5gm4")]
 transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
 
-[node name="Plane" parent="." index="0" unique_id=296495405]
+[node name="Plane" parent="." index="0" unique_id=2024609969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=2085094565]
