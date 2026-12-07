@@ -15,6 +15,12 @@ run/main_scene="uid://djd43huil28ek"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://Textures/icon.svg"
 
+[autoload]
+
+Main="*uid://djd43huil28ek"
+MainPlayer="*uid://b22j83wnttekx"
+Menus="*uid://bdjgd7g477s41"
+
 [display]
 
 window/size/always_on_top=true

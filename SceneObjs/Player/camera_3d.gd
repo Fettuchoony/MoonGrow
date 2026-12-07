@@ -1,8 +1,7 @@
 extends Camera3D
 
 #@onready var _camera := $"." as Camera3D
-@onready var _camera_pivot := get_tree().root.get_child(0).find_child("CameraPivot") as Node3D
-@onready var _player : CharacterBody3D = get_tree().root.get_child(0).find_child("MainPlayer")
+@onready var _camera_pivot := MainPlayer.find_child("CameraPivot") as Node3D
 @onready var _curr_cam : Camera3D
 
 # TODO: make sensitivity adjustable
@@ -19,7 +18,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Clamps tilt within params
 		_camera_pivot.rotation.x = clampf(_camera_pivot.rotation.x, -tilt_limit, tilt_limit)
 		# Camera orbit around player
-		_player.rotation.y += -event.relative.x * mouse_sensitivity
+		MainPlayer.rotation.y += -event.relative.x * mouse_sensitivity
 
 func _ready() -> void:
 	# Suck player mouse in

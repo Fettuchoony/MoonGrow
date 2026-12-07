@@ -10,15 +10,12 @@ var _health_bar : HealthBar
 
 @onready var _time : float = 0
 @onready var _health_sprite_timer : float = 0
-@onready var _heart_module_scene = preload("res://SceneObjs/UI/Scenes/HeartModule.tscn")
 @onready var _enemy_phys_mat : PhysicsMaterial = preload("res://SceneObjs/Entity/Enemies/enemy_phys_mat.tres")
 @onready var _time_since_target_update : float = 0
-@onready var _time_since_last_hop : float = 0
-@onready var _player : CharacterBody3D = get_tree().root.get_child(0).find_child("MainPlayer")
-@onready var _player_cam : Camera3D = get_tree().root.get_child(0).find_child("Camera3D")
+@onready var _player : CharacterBody3D = MainPlayer
 @onready var _castle : Node3D = get_parent().find_child("Castle")
 @onready var _path_length : float = 0
-@onready var _current_target : Node3D = _player
+@onready var _current_target : Node3D = _castle
 
 # Set by the enemy
 @onready var loot_table : Dictionary[Item, float]
@@ -64,6 +61,7 @@ func _adjust_target() -> void :
 	# FOR CASTLE READJUSTMENT
 	if _navigation_agent != null && _time_since_target_update > REFRESH_FREQUENCY:
 		_current_target = _castle
+		print(_current_target)
 	
 	_navigation_agent.set_target_position(_current_target.global_position)
 	_time_since_target_update = 0

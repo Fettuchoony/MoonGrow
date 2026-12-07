@@ -23,7 +23,7 @@ var quality_color : Color = Color.WHITE
 @onready var _quality_rects = $Qualities.get_children()
 
 # Control node that follows the cursor, can transfer items
-@onready var _cursor_slot = get_tree().root.get_child(0).find_child("ItemHold").find_child("Augment")
+@onready var _cursor_slot = MainPlayer.find_child("ItemHold").find_child("Augment")
 
 # Probably poorly named, hold the actual item icon control nodes
 @onready var _gui : AspectRatioContainer = $GUI

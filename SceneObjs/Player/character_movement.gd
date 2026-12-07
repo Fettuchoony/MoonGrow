@@ -83,6 +83,7 @@ func _ready() -> void:
 	_spawn_with_all_items()
 	_init_taskbar()
 	_pickup_magnet.get_child(0).shape.radius = pickup_radius
+	global_position = Main.player_respawn_point.global_position
 	return
 	
 func _process(delta: float) -> void:

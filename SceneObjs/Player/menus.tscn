@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bdjgd7g477s41"]
+
+[ext_resource type="Script" uid="uid://dxme07nhdrpmn" path="res://SceneObjs/UI/Scripts/menu_func.gd" id="1_osrj2"]
+
+[node name="Menus" type="Control" unique_id=2143970031 groups=["carry_on_load"]]
+light_mask = 3
+visibility_layer = 3
+z_index = -10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_osrj2")
+
+[node name="MenuInv" type="TabContainer" parent="." unique_id=369980104]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055555556
+anchor_top = 0.10185185
+anchor_right = 0.6041667
+anchor_bottom = 0.8518519
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+current_tab = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Inventory" type="AspectRatioContainer" parent="MenuInv" unique_id=37680082]
+layout_mode = 2
+stretch_mode = 3
+metadata/_tab_index = 0
+
+[node name="HFlowContainer" type="GridContainer" parent="MenuInv/Inventory" unique_id=93688509]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+layout_direction = 2
+columns = 10
+metadata/_edit_use_anchors_ = true
+
+[node name="Collectibles" type="Control" parent="MenuInv" unique_id=1628581580]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1

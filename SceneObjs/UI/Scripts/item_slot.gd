@@ -1,6 +1,6 @@
 class_name ItemSlot extends AspectRatioContainer
 
-@onready var _cursor_slot = get_tree().root.get_child(0).find_child("ItemHold")
+@onready var _cursor_slot = MainPlayer.find_child("ItemHold")
 @onready var _augment_slot = $Augment
 @onready var lock_background = $DeadSlot
 @onready var is_turret_slot : bool = false
