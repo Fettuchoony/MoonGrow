@@ -104,6 +104,7 @@ shape = SubResource("CapsuleShape3D_uu6xs")
 debug_color = Color(3.706068e-06, 0.62085986, 0.5616422, 0.41960785)
 
 [node name="PlayerGUI" type="Control" parent="." unique_id=964238654]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

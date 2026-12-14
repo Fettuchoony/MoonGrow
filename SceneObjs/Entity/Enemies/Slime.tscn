@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp3x8ebd1g2bm"]
 
-[ext_resource type="Script" uid="uid://dx6df4kcda877" path="res://SceneObjs/Entity/Enemies/Slime.gd" id="1_ujxld"]
+[ext_resource type="Script" uid="uid://dx6df4kcda877" path="res://SceneObjs/Entity/Enemies/slime.gd" id="1_ujxld"]
 [ext_resource type="PackedScene" uid="uid://bfcx2gshega8i" path="res://Textures/Blender/Slime.blend" id="2_l33fw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_516de"]

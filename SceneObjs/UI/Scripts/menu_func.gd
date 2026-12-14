@@ -7,8 +7,7 @@ const DEFAULT_ICON_SIZE = 32.0
 @onready var current_focus_item : TextureRect
 ## The rects that contain the item icon
 @onready var _player : CharacterBody3D = MainPlayer
-@onready var _cursor_item = $"../MainPlayer/PlayerGUI/ItemHold"
-@onready var _cursor_slot = $"../MainPlayer/PlayerGUI/ItemHold/Augment"
+
 
 @onready var debug
 
@@ -26,18 +25,16 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	var inv_rect = inv_window.get_rect()
 	inv_rect.position = global_position
-	if event.is_action_pressed("Click") && _cursor_slot.get_child_count() > 0 && inv_rect.has_point(get_screen_transform() * get_local_mouse_position()):
+	if event.is_action_pressed("Click") && MainPlayer.get_menu_item_held() != null && inv_rect.has_point(get_screen_transform() * get_local_mouse_position()):
 		get_tree().call_group("items", "_request_item_for_slot", _item_slots)
 	
 
 # Player Controller sends a signal to toggle visibility
 # Player controller handles mouse unlocking 
 func _on_main_player_pause_menu() -> void:
+	var item_request : Item = MainPlayer.get_menu_item_held()
 	if inv_window.visible:
-		_cursor_item.visible = false
-		if _cursor_item._augment_slot.get_child_count() > 0:
-			_cursor_item._augment_slot.get_child(0).move()
-			get_tree().call_group("turrets", "update_turret_stats")
+		if item_request != null: item_request.move() 
 		inv_window.visible = false
 	else:
 		inv_window.visible = true

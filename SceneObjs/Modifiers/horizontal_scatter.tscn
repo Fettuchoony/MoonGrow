@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo5lvhbl6ejdd" path="res://SceneObjs/UI/Scripts/special_modifier.gd" id="1_flfqn"]
 [ext_resource type="PackedScene" uid="uid://c4v07qkjcxnw1" path="res://SceneObjs/UI/Scenes/item_gui.tscn" id="2_hb10s"]
+[ext_resource type="Texture2D" uid="uid://dyu8h8pa6mtve" path="res://Textures/icon.svg" id="2_j8e11"]
 [ext_resource type="Texture2D" uid="uid://cbpsvqr5ha27b" path="res://Textures/Extracted/PlaceholderItem.png" id="3_72nuj"]
 [ext_resource type="PackedScene" uid="uid://c2ykpq8y0hn0i" path="res://SceneObjs/UI/Scenes/qualities.tscn" id="4_4ggn3"]
 
@@ -11,6 +12,7 @@ offset_bottom = 32.0
 script = ExtResource("1_flfqn")
 horizontal_scatter = true
 item_name = "Horizontal Scatter"
+slot_icon = ExtResource("2_j8e11")
 metadata/_custom_type_script = "uid://bo5lvhbl6ejdd"
 
 [node name="GUI" parent="." unique_id=963375078 instance=ExtResource("2_hb10s")]

@@ -1,8 +1,8 @@
 extends Control
 
-@onready var _menu =  $"../../../Menus"
+@onready var _menu =  Menus
 
-@onready var _cursor_slot = $"../ItemHold"
+@onready var _cursor_slot = MainPlayer.get_menu_item_held()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

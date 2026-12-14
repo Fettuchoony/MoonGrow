@@ -42,8 +42,7 @@ signal update_health_GUI(deltaH: int, deltaMax: int)
 @onready var _taskbar_items : Dictionary[String, Control]
 @onready var _taskbar_containers : Array[Node]
 @onready var _current_taskbar_index : int = 0
-@onready var _playerGUI : Control = $PlayerGUI
-@onready var _taskbar_rects = $PlayerGUI/TaskBar/HBoxContainer.get_children()
+@onready var _taskbar_rects = $TaskBar/HBoxContainer.get_children()
 
 @onready var _inventory : Array
 @onready var _paused : bool
@@ -78,7 +77,7 @@ signal update_health_GUI(deltaH: int, deltaMax: int)
 
 func _ready() -> void:
 	# force health to refresh
-	_taskbar_containers = $PlayerGUI/TaskBar/HBoxContainer.get_children()
+	_taskbar_containers = $TaskBar/HBoxContainer.get_children()
 	change_health(0)
 	_spawn_with_all_items()
 	_init_taskbar()
@@ -456,9 +455,9 @@ func _upgrade_hover_ui() -> void:
 				pause_menu.emit()
 		Input.mouse_mode = _mouse_mode
 
+## TODO: Implement this lol
 func toggleHUD() -> void:
-	_playerGUI.visible = !_playerGUI.visible
-	print(_playerGUI.visible)
+	pass
 
 ## Player collision for picking up items
 func _item_pickup() -> void:
@@ -473,3 +472,10 @@ func _item_pickup() -> void:
 	for pickup in pickups:
 		var item : Item = pickup.get_parent().pickup_and_kill()
 		_pickup_item(item)
+
+func get_menu_item_held() -> Control:
+	var item_slot = $ItemHold/Augment
+	if item_slot.get_child_count(true) > 0:
+		return item_slot.get_child(0)
+	else:
+		return null

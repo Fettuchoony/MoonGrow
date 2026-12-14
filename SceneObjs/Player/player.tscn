@@ -8,9 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://ewc5qej3n60j" path="res://SceneObjs/UI/Scenes/heart_module.tscn" id="6_jh48r"]
 [ext_resource type="Script" uid="uid://dlhhrhelqp8eu" path="res://SceneObjs/UI/Scripts/taskbar_controller.gd" id="7_xyujf"]
 [ext_resource type="PackedScene" uid="uid://cflvbyc7lnyyb" path="res://SceneObjs/UI/Scenes/item_slot.tscn" id="8_wyu8c"]
-[ext_resource type="Script" uid="uid://cfr7euvw6motx" path="res://SceneObjs/Player/castle_health_bar.gd" id="9_dualc"]
-[ext_resource type="Texture2D" uid="uid://bff2isw5ubfyo" path="res://Textures/Extracted/CastleHealthBarImg.png" id="10_525r7"]
+[ext_resource type="Texture2D" uid="uid://8wj2hkcjynnx" path="res://Textures/Extracted/PlayerStatsIcons.png" id="10_kwugt"]
 [ext_resource type="Script" uid="uid://dix651ieftiuw" path="res://SceneObjs/Player/item_pivot.gd" id="11_unw48"]
+[ext_resource type="Texture2D" uid="uid://dg0y8uxfml1iq" path="res://Textures/Extracted/PlayerStatsBarss.png" id="12_8eraa"]
+[ext_resource type="Texture2D" uid="uid://bce6ppwbkcd7d" path="res://slot0_albedo_bump.png" id="13_8eraa"]
+[ext_resource type="Shader" uid="uid://3x3kvabpvx6v" path="res://SceneObjs/Player/HealthBarShader.gdshader" id="13_alvey"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uu6xs"]
 
@@ -28,16 +30,23 @@ material = SubResource("StandardMaterial3D_r0du0")
 radius = 0.1
 height = 0.2
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_6sp1y"]
-diffuse_texture = ExtResource("10_525r7")
-texture_filter = 1
-texture_repeat = 1
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_1ntc1"]
 radius = 0.031786993
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_oqahl"]
 radius = 10.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8eraa"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_alvey"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_8eraa")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwugt"]
+shader = ExtResource("13_alvey")
+shader_parameter/health_tex = SubResource("NoiseTexture2D_alvey")
 
 [node name="MainPlayer" type="CharacterBody3D" unique_id=1747738437 groups=["carry_on_load", "player"]]
 disable_mode = 2
@@ -46,6 +55,31 @@ script = ExtResource("1_c76jt")
 give_all_items = true
 speed = 10.0
 pickup_radius = 5.0
+
+[node name="Crosshair" type="Control" parent="." unique_id=765560809]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Crosshair" unique_id=1441740117]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_alvey")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=651080922]
 shape = SubResource("CapsuleShape3D_uu6xs")
@@ -102,195 +136,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4871535, 0)
 shape = SubResource("CapsuleShape3D_uu6xs")
 debug_color = Color(3.706068e-06, 0.62085986, 0.5616422, 0.41960785)
 
-[node name="PlayerGUI" type="Control" parent="." unique_id=707208729]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Crosshair" type="Control" parent="PlayerGUI" unique_id=765560809]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="TextureRect" type="TextureRect" parent="PlayerGUI/Crosshair" unique_id=1441740117]
-texture_filter = 1
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("4_alvey")
-
-[node name="Health" type="Control" parent="PlayerGUI" unique_id=830875013]
-layout_mode = 1
-anchors_preset = 0
-offset_left = 13.0
-offset_top = 14.0
-offset_right = 13.128002
-offset_bottom = 14.0
-mouse_filter = 2
-script = ExtResource("5_d1lcp")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PlayerGUI/Health" unique_id=1056542621]
-layout_mode = 1
-offset_right = 56.0
-offset_bottom = 16.0
-layout_direction = 2
-
-[node name="H1" parent="PlayerGUI/Health/HBoxContainer" unique_id=2028691687 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H2" parent="PlayerGUI/Health/HBoxContainer" unique_id=1005728482 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H3" parent="PlayerGUI/Health/HBoxContainer" unique_id=1223902319 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H4" parent="PlayerGUI/Health/HBoxContainer" unique_id=2019316765 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H5" parent="PlayerGUI/Health/HBoxContainer" unique_id=631427856 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H6" parent="PlayerGUI/Health/HBoxContainer" unique_id=1024794923 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H7" parent="PlayerGUI/Health/HBoxContainer" unique_id=1108263419 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H8" parent="PlayerGUI/Health/HBoxContainer" unique_id=1924529799 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H9" parent="PlayerGUI/Health/HBoxContainer" unique_id=64919329 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="H10" parent="PlayerGUI/Health/HBoxContainer" unique_id=2034235275 instance=ExtResource("6_jh48r")]
-layout_mode = 2
-
-[node name="TaskBar" type="Control" parent="PlayerGUI" unique_id=1903241473]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-script = ExtResource("7_xyujf")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PlayerGUI/TaskBar" unique_id=533709516]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -6.225
-anchor_top = -1.005
-anchor_right = 7.275
-anchor_bottom = 0.595
-offset_top = 0.005001068
-offset_bottom = 0.0049991608
-alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="UpgradeSlot" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=56989139 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot2" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=41735923 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot3" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=2097100994 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot4" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=942796097 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot5" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=1049017977 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot6" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=1473655767 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot7" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=1431888139 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot8" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=1831728591 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="UpgradeSlot9" parent="PlayerGUI/TaskBar/HBoxContainer" unique_id=611053614 instance=ExtResource("8_wyu8c")]
-layout_mode = 2
-
-[node name="ItemHold" parent="PlayerGUI" unique_id=141575000 instance=ExtResource("8_wyu8c")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-_is_cursor_slot = true
-
-[node name="Background" parent="PlayerGUI/ItemHold" index="2" unique_id=1529539511]
-visible = false
-
-[node name="CastleHealthBar" type="Control" parent="PlayerGUI" unique_id=1876026889]
-layout_mode = 1
-anchors_preset = 0
-script = ExtResource("9_dualc")
-
-[node name="AspectRatioContainer" type="Container" parent="PlayerGUI/CastleHealthBar" unique_id=1773489]
-layout_mode = 0
-offset_right = 256.0
-offset_bottom = 64.0
-
-[node name="Background" type="TextureRect" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer" unique_id=315569334]
-z_index = -1
-layout_mode = 2
-texture = SubResource("CanvasTexture_6sp1y")
-
-[node name="Container" type="Control" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background" unique_id=1118956652]
-layout_mode = 1
-anchors_preset = 0
-offset_left = 45.0
-offset_top = 40.0
-offset_right = 435.0
-offset_bottom = 74.0
-
-[node name="Fill" type="ColorRect" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background/Container" unique_id=913964870]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1.5258789e-05
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 19
-size_flags_vertical = 19
-color = Color(0.4509804, 0.09019608, 0.1764706, 1)
-
-[node name="Label" type="Label" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background/Container" unique_id=710472240]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -11.5
-offset_right = 1.0
-offset_bottom = 11.5
-grow_vertical = 2
-text = "Testing"
-
 [node name="ItemPivot" type="Node3D" parent="." unique_id=1913253568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4150555, 0)
 script = ExtResource("11_unw48")
@@ -323,10 +168,215 @@ collision_mask = 32
 [node name="PickupCol" type="CollisionShape3D" parent="PickupMagnetize" unique_id=1876435648]
 shape = SubResource("SphereShape3D_oqahl")
 
+[node name="Health" type="Control" parent="." unique_id=830875013]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 9.0
+offset_bottom = 8.0
+mouse_filter = 2
+script = ExtResource("5_d1lcp")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Health" unique_id=1056542621]
+layout_mode = 1
+offset_right = 56.0
+offset_bottom = 16.0
+layout_direction = 2
+
+[node name="H1" parent="Health/HBoxContainer" unique_id=2028691687 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H2" parent="Health/HBoxContainer" unique_id=1005728482 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H3" parent="Health/HBoxContainer" unique_id=1223902319 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H4" parent="Health/HBoxContainer" unique_id=2019316765 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H5" parent="Health/HBoxContainer" unique_id=631427856 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H6" parent="Health/HBoxContainer" unique_id=1024794923 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H7" parent="Health/HBoxContainer" unique_id=1108263419 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H8" parent="Health/HBoxContainer" unique_id=1924529799 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H9" parent="Health/HBoxContainer" unique_id=64919329 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="H10" parent="Health/HBoxContainer" unique_id=2034235275 instance=ExtResource("6_jh48r")]
+layout_mode = 2
+
+[node name="TaskBar" type="Control" parent="." unique_id=1903241473]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("7_xyujf")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TaskBar" unique_id=533709516]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -6.225
+anchor_top = -1.005
+anchor_right = 7.275
+anchor_bottom = 0.595
+offset_top = 0.005001068
+offset_bottom = 0.0049991608
+alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="UpgradeSlot" parent="TaskBar/HBoxContainer" unique_id=56989139 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot2" parent="TaskBar/HBoxContainer" unique_id=41735923 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot3" parent="TaskBar/HBoxContainer" unique_id=2097100994 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot4" parent="TaskBar/HBoxContainer" unique_id=942796097 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot5" parent="TaskBar/HBoxContainer" unique_id=1049017977 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot6" parent="TaskBar/HBoxContainer" unique_id=1473655767 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot7" parent="TaskBar/HBoxContainer" unique_id=1431888139 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot8" parent="TaskBar/HBoxContainer" unique_id=1831728591 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="UpgradeSlot9" parent="TaskBar/HBoxContainer" unique_id=611053614 instance=ExtResource("8_wyu8c")]
+layout_mode = 2
+
+[node name="ItemHold" parent="." unique_id=141575000 instance=ExtResource("8_wyu8c")]
+visible = false
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+_is_cursor_slot = true
+
+[node name="Background" parent="ItemHold" index="2" unique_id=1529539511]
+visible = false
+
+[node name="PlayerStats" type="Control" parent="." unique_id=709261811]
+layout_mode = 3
+anchor_right = 0.266
+anchor_bottom = 0.20700002
+offset_right = 0.56799316
+offset_bottom = -0.13601685
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 18
+size_flags_vertical = 18
+
+[node name="Icons" type="TextureRect" parent="PlayerStats" unique_id=315569334]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+texture = ExtResource("10_kwugt")
+expand_mode = 2
+
+[node name="BarOutlines" type="TextureRect" parent="PlayerStats" unique_id=1121380789]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_8eraa")
+expand_mode = 2
+
+[node name="PlayerHealthBarInfo" type="Control" parent="PlayerStats" unique_id=1118956652]
+z_index = -2
+layout_mode = 1
+anchor_left = 0.085
+anchor_top = 0.51500005
+anchor_right = 0.91800004
+anchor_bottom = 0.65900004
+offset_left = -26.095001
+offset_top = -69.01001
+offset_right = -281.82602
+offset_bottom = -88.30601
+
+[node name="Label" type="Label" parent="PlayerStats/PlayerHealthBarInfo" unique_id=710472240]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 43.0
+offset_top = 64.5
+offset_right = 99.0
+offset_bottom = 87.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Testing"
+resize_font_to_fit = true
+maximum_font_size = 999
+
+[node name="TextureRect" type="TextureRect" parent="PlayerStats/PlayerHealthBarInfo" unique_id=218554983]
+visible = false
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 69.0
+offset_right = 282.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_8eraa")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="PlayerStats/PlayerHealthBarInfo" unique_id=1786474565]
+material = SubResource("ShaderMaterial_kwugt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 69.0
+offset_right = 282.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [connection signal="transfer_cam_to_player" from="." to="CameraPivot/SpringArm3D/CurrPlayerCam/Camera3D" method="_on_main_player_transfer_cam_to_player"]
 [connection signal="transfer_cam_to_vehicle" from="." to="CameraPivot/SpringArm3D/CurrPlayerCam/Camera3D" method="_on_main_player_transfer_cam_to_vehicle"]
-[connection signal="update_health_GUI" from="." to="PlayerGUI/Health" method="health_gui_update"]
+[connection signal="update_health_GUI" from="." to="Health" method="health_gui_update"]
 [connection signal="area_entered" from="CharacterAreaDetect" to="." method="_on_character_area_detect_area_entered"]
 [connection signal="area_exited" from="CharacterAreaDetect" to="." method="_on_character_area_detect_area_exited"]
 
-[editable path="PlayerGUI/ItemHold"]
+[editable path="ItemHold"]

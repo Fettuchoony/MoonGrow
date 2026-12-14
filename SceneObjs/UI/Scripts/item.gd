@@ -117,7 +117,7 @@ func _hovering_func(delta : float) -> void:
 	# If mouse has been over item for required time
 	if _hovering_timer > HOVER_INFO_WAIT_TIME && _hover_info == null:
 		_hover_info = _hover_info_resource.instantiate()
-		_player_gui.add_child(_hover_info)
+		MainPlayer.add_child(_hover_info)
 		_hover_info.update_data(self)
 		_hovering_timer = 0.0
 	
@@ -163,8 +163,11 @@ func _request_item_for_slot(slot : Control) -> void:
 			get_tree().call_group("turrets", "update_turret_stats")
 
 func _adjust_rect() -> void:
-	$GUI/Icon.texture = preload("res://Textures/Extracted/PlaceholderItem.png")
-	if slot_icon != null:
+	var placeholder_texture = preload("res://Textures/Extracted/PlaceholderItem.png")
+	if slot_icon == null:
+		$GUI/Icon.texture = placeholder_texture
+		push_warning("Missing item slot texture for: " + name)
+	else:
 		$GUI/Icon.texture = slot_icon
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	z_index = 1
