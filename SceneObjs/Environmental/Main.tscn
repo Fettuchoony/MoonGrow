@@ -26,6 +26,9 @@ polygons = [PackedInt32Array(3, 2, 4), PackedInt32Array(4, 2, 5), PackedInt32Arr
 
 [sub_resource type="BoxMesh" id="BoxMesh_c6i3y"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_chges"]
+size = Vector3(2.45, 4.285, 2.45)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_dvtkr"]
 size = Vector3(2.18, 0.065, 2.09)
 
@@ -144,6 +147,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 257.79196, 0, 233.07907)
 script = ExtResource("11_0re28")
 
 [node name="LogFire" parent="CurrentLevel/MainTestScene/Objects/Entities/Castle" unique_id=1410614136 instance=ExtResource("10_rc1co")]
+
+[node name="CastleArea" type="StaticBody3D" parent="CurrentLevel/MainTestScene/Objects/Entities/Castle" unique_id=46600114]
+collision_layer = 4096
+
+[node name="CastleCol" type="CollisionShape3D" parent="CurrentLevel/MainTestScene/Objects/Entities/Castle/CastleArea" unique_id=1905205098]
+shape = SubResource("BoxShape3D_chges")
 
 [node name="EnemySpawner" type="Node3D" parent="CurrentLevel/MainTestScene/Objects/Entities" unique_id=1442039396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.15555, 1.1129141, 226.94778)

@@ -29,7 +29,7 @@ var quality_color : Color = Color.WHITE
 @onready var _gui : AspectRatioContainer = $GUI
 
 # Yellow rectangle when hovering over item with no delay
-@onready var _player_gui = get_tree().root.get_child(0).find_child("PlayerGUI")
+@onready var _player_gui = MainPlayer.find_child("PlayerGUI")
 @onready var _hover : TextureRect = $GUI/Hover
 @onready var _hover_info : HoverInfo
 @onready var _hover_info_resource = preload("res://SceneObjs/UI/Scenes/hover_info.tscn")

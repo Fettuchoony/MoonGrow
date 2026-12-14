@@ -51,7 +51,7 @@ signal update_health_GUI(deltaH: int, deltaMax: int)
 @onready var _aim_ray : RayCast3D = find_child("PlayerRay")
 @onready var _item_ray : RayCast3D = find_child("ItemRay")
 @onready var _ground_ray : RayCast3D = $GroundDetect
-@onready var _menu : Control = $"../Menus"
+@onready var _menu : Control = Menus
 @onready var _ground_pos : Vector3 = Vector3(0, 0, 0)
 # Keeps track if the turret gui is displaying or not
 @onready var _displaying_turret_gui : bool = false
@@ -188,14 +188,14 @@ func handle_pausing() -> void:
 			_camera.enable_movement = false
 			_mouse_mode = Input.MOUSE_MODE_VISIBLE
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			pause_menu.emit()
+			Menus._on_main_player_pause_menu()
 		# if paused, then unpause, return held item to inv
 		else:
 			_paused = false
 			_camera.enable_movement = true
 			_mouse_mode = Input.MOUSE_MODE_CAPTURED
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			pause_menu.emit()
+			Menus._on_main_player_pause_menu()
 			
 func debug_aim() -> void:
 	if !debug:
@@ -291,12 +291,14 @@ func change_max_health(delta: int) -> void:
 func apply_knockback(source_pos : Vector3, strength : float) -> void:
 	var dir : Vector3 = source_pos.direction_to(global_position)
 	velocity = strength * dir
-	
+
+# TODO: Finish this maybe make it middle mouse click for info?
 func trigger_enemy_info() -> void:
-	var collision = _aim_ray.get_collider()
-	# Enemy layer only
-	if collision != null and collision.collision_layer == 4:
-		collision.enable_info()
+	pass
+	#var collision = _aim_ray.get_collider()
+	## Enemy layer only
+	#if collision != null and collision.collision_layer == 4:
+	#	collision.enable_info()
 	
 func _update_ground_pos():
 	_ground_pos = _ground_ray.get_collision_point()

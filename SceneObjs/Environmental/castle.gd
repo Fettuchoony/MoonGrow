@@ -6,7 +6,7 @@ class_name Castle extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Main.castle = self
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,6 +20,8 @@ func change_health(dmg : int):
 	if _hp - dmg <= 0.0:
 		_hp = 0
 		_trigger_castle_death()
+	var castle = MainPlayer.find_child("CastleHealthBar")
+	if castle != null: castle.update_health_bar(_hp, _max_hp)
 	# Update UI
 	
 

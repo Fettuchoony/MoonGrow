@@ -8,5 +8,5 @@ class_name Root extends Node3D
 
 
 @onready var curr_level = $CurrentLevel/MainTestScene
-@onready var castle : Node3D = $CurrentLevel/MainTestScene/Objects/Entities/Castle
+@onready var castle : Node3D
 @onready var player_respawn_point : Node3D = $PlayerRespawnPoint

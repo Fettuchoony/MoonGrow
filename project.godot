@@ -18,8 +18,8 @@ config/icon="res://Textures/icon.svg"
 [autoload]
 
 Main="*uid://djd43huil28ek"
-MainPlayer="*uid://b22j83wnttekx"
 Menus="*uid://bdjgd7g477s41"
+MainPlayer="*uid://b22j83wnttekx"
 
 [display]
 

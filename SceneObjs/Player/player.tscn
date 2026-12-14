@@ -250,21 +250,17 @@ layout_mode = 1
 anchors_preset = 0
 script = ExtResource("9_dualc")
 
-[node name="Background" type="TextureRect" parent="PlayerGUI/CastleHealthBar" unique_id=315569334]
-z_index = -1
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -1.0
-offset_top = 2.9375
-offset_right = 477.0
-offset_bottom = 119.0625
-grow_horizontal = 2
-texture = SubResource("CanvasTexture_6sp1y")
-stretch_mode = 4
+[node name="AspectRatioContainer" type="Container" parent="PlayerGUI/CastleHealthBar" unique_id=1773489]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 64.0
 
-[node name="Container" type="Control" parent="PlayerGUI/CastleHealthBar/Background" unique_id=1118956652]
+[node name="Background" type="TextureRect" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer" unique_id=315569334]
+z_index = -1
+layout_mode = 2
+texture = SubResource("CanvasTexture_6sp1y")
+
+[node name="Container" type="Control" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background" unique_id=1118956652]
 layout_mode = 1
 anchors_preset = 0
 offset_left = 45.0
@@ -272,7 +268,7 @@ offset_top = 40.0
 offset_right = 435.0
 offset_bottom = 74.0
 
-[node name="Fill" type="ColorRect" parent="PlayerGUI/CastleHealthBar/Background/Container" unique_id=913964870]
+[node name="Fill" type="ColorRect" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background/Container" unique_id=913964870]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -284,7 +280,7 @@ size_flags_horizontal = 19
 size_flags_vertical = 19
 color = Color(0.4509804, 0.09019608, 0.1764706, 1)
 
-[node name="Label" type="Label" parent="PlayerGUI/CastleHealthBar/Background/Container" unique_id=710472240]
+[node name="Label" type="Label" parent="PlayerGUI/CastleHealthBar/AspectRatioContainer/Background/Container" unique_id=710472240]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5

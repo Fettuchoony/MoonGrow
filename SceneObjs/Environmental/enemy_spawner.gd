@@ -29,7 +29,6 @@ func trigger() -> void:
 		_entities = get_parent()
 	var path = "res://SceneObjs/Entity/Enemies/" + enemy + ".tscn"
 	var spawned_enemy = load(path).instantiate()
-	print(spawned_enemy)
 	time_since_last_spawn = 0.0
 	# TODO : Idk i dont really like setting the max_hp directly this way but init is annoying
 	spawned_enemy.health = max_hp

@@ -6,7 +6,7 @@ const DEFAULT_ICON_SIZE = 32.0
 @onready var _item_slots = $MenuInv/Inventory/HFlowContainer
 @onready var current_focus_item : TextureRect
 ## The rects that contain the item icon
-@onready var _player : CharacterBody3D = $"../MainPlayer"
+@onready var _player : CharacterBody3D = MainPlayer
 @onready var _cursor_item = $"../MainPlayer/PlayerGUI/ItemHold"
 @onready var _cursor_slot = $"../MainPlayer/PlayerGUI/ItemHold/Augment"
 
@@ -66,7 +66,6 @@ func _on_main_player_pause_menu() -> void:
 func _refresh_inventory() -> void:
 	# These are reasserted here because sometimes refresh is called before this script readies
 	_item_slots = $MenuInv/Inventory/HFlowContainer
-	_player = $"../MainPlayer"
 	if _item_slots.get_children() == null:
 		return
 	# Add new icons

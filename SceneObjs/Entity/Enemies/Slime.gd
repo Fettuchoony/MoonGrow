@@ -13,6 +13,7 @@ static var HOP_INTENSITY : float = 4
 @onready var _original_slime_scale : Vector3 = scale
 @onready var _time_since_last_hop : float = 0.0
 @onready var _slime_growth_curve : Curve = preload("res://SceneObjs/Entity/Enemies/slime_growth_curve.tres")
+@onready var _hitbox : Area3D = $Hitbox
 
 
 func _ready() -> void:
@@ -64,10 +65,15 @@ func _attack_animation(delta : float) -> void:
 	#var _dist_to_target = _current_target.global_position.distance_to(global_position)
 	# This is a formula for a gaussian curve-like graph
 	var factor : float = _charge / chargeup_time
+	# Hitem at the peak
+	if _charge <= 0.7 && _charge + delta > 0.7:
+		print(_hitbox.get_overlapping_bodies())
 	# Scale slime
-	print(factor)
-	scale = (1.0 + _slime_growth_curve.sample(factor)) * _original_slime_scale
+	#scale = (1.0 + _slime_growth_curve.sample(factor)) * _original_slime_scale
 	_charge += delta
 	if _charge > chargeup_time:
 		_charge = 0 
 		_charging_up = false
+
+func _on_body_entered(body: Node3D) -> void:
+	pass

@@ -13,9 +13,8 @@ var _health_bar : HealthBar
 @onready var _enemy_phys_mat : PhysicsMaterial = preload("res://SceneObjs/Entity/Enemies/enemy_phys_mat.tres")
 @onready var _time_since_target_update : float = 0
 @onready var _player : CharacterBody3D = MainPlayer
-@onready var _castle : Node3D = get_parent().find_child("Castle")
 @onready var _path_length : float = 0
-@onready var _current_target : Node3D = _castle
+@onready var _current_target : Node3D = Main.castle
 
 # Set by the enemy
 @onready var loot_table : Dictionary[Item, float]
@@ -60,12 +59,11 @@ func _adjust_target() -> void :
 	# Readjust path of enemies and updates length for the turrets to use to determine order
 	# FOR CASTLE READJUSTMENT
 	if _navigation_agent != null && _time_since_target_update > REFRESH_FREQUENCY:
-		_current_target = _castle
-		print(_current_target)
+		_current_target = Main.castle
 	
-	_navigation_agent.set_target_position(_current_target.global_position)
-	_time_since_target_update = 0
-	_path_length = _navigation_agent.get_path_length()
+		_navigation_agent.set_target_position(_current_target.global_position)
+		_time_since_target_update = 0
+		_path_length = _navigation_agent.get_path_length()
 
 
 
@@ -132,8 +130,8 @@ func _setup_navigation() -> void:
 # TODO: add the player side of the damage calculation/ animation
 func _dmg_check() -> void:
 	# Castle condition TODO: Make them actually attack not just dissapear
-	if _castle.global_position.distance_squared_to(global_position) <= attack_range*attack_range:
-		attack(_castle)
+	if Main.castle.global_position.distance_squared_to(global_position) <= attack_range*attack_range:
+		attack(Main.castle)
 	# Player Condition
 	if _player.global_position.distance_squared_to(global_position) <= attack_range*attack_range:
 		attack(_player)

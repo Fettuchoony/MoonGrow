@@ -69,7 +69,7 @@ func _enemy_detection() -> void:
 	_current_reachable_enemies.clear()
 	if DETECT_TIME_INTERVAL < _enemy_detect_timer && _enemy_detection_area.has_overlapping_bodies():
 		for enemy in _enemy_detection_area.get_overlapping_bodies():
-			updated_enemy_list[enemy] = enemy.path_length
+			updated_enemy_list[enemy] = enemy._path_length
 		_current_reachable_enemies = updated_enemy_list
 		_enemy_detect_timer = 0
 
@@ -85,11 +85,11 @@ func _turret_attack() -> void:
 		if _attack_mode == "first":
 			if _current_reachable_enemies[enemy] < curr_target_path_length:
 				target = enemy
-				curr_target_path_length = enemy.path_length
+				curr_target_path_length = enemy._path_length
 		if _attack_mode == "last":
 			if _current_reachable_enemies[enemy] > curr_target_path_length:
 				target = enemy
-				curr_target_path_length = enemy.path_length
+				curr_target_path_length = enemy._path_length
 	# Actually firing
 	for proj in _current_projectiles:
 		if target != null && proj != null && !proj.invalid.visible && !_current_reachable_enemies.is_empty():

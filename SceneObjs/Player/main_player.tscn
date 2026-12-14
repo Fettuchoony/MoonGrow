@@ -247,7 +247,7 @@ _is_cursor_slot = true
 visible = false
 
 [node name="CastleHealthBar" type="Control" parent="PlayerGUI" unique_id=488975941]
-layout_mode = 1
+visible = false
 anchors_preset = 0
 script = ExtResource("9_8nehc")
 
@@ -263,7 +263,6 @@ offset_right = 477.0
 offset_bottom = 119.0625
 grow_horizontal = 2
 texture = SubResource("CanvasTexture_6sp1y")
-stretch_mode = 4
 
 [node name="Container" type="Control" parent="PlayerGUI/CastleHealthBar/Background" unique_id=21574849]
 layout_mode = 1
@@ -295,6 +294,11 @@ offset_right = 1.0
 offset_bottom = 11.5
 grow_vertical = 2
 text = "Testing"
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="PlayerGUI/CastleHealthBar" unique_id=1739738261]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="ItemPivot" type="Node3D" parent="." unique_id=636970850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4150555, 0)
