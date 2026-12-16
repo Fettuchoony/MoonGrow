@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dg0y8uxfml1iq" path="res://Textures/Extracted/PlayerStatsBarss.png" id="12_8eraa"]
 [ext_resource type="Texture2D" uid="uid://bce6ppwbkcd7d" path="res://slot0_albedo_bump.png" id="13_8eraa"]
 [ext_resource type="Shader" uid="uid://3x3kvabpvx6v" path="res://SceneObjs/Player/HealthBarShader.gdshader" id="13_alvey"]
+[ext_resource type="Script" uid="uid://bnv8g5av3eu6c" path="res://SceneObjs/Player/health_bar.gd" id="14_alvey"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uu6xs"]
 
@@ -37,16 +38,19 @@ radius = 0.031786993
 radius = 10.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8eraa"]
+noise_type = 0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_alvey"]
 width = 64
 height = 64
 noise = SubResource("FastNoiseLite_8eraa")
 seamless = true
+seamless_blend_skirt = 0.373
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kwugt"]
 shader = ExtResource("13_alvey")
 shader_parameter/health_tex = SubResource("NoiseTexture2D_alvey")
+shader_parameter/scale = Vector2(0, 0)
 
 [node name="MainPlayer" type="CharacterBody3D" unique_id=1747738437 groups=["carry_on_load", "player"]]
 disable_mode = 2
@@ -360,7 +364,7 @@ texture = ExtResource("13_8eraa")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="ColorRect" type="ColorRect" parent="PlayerStats/PlayerHealthBarInfo" unique_id=1786474565]
+[node name="Health" type="ColorRect" parent="PlayerStats/PlayerHealthBarInfo" unique_id=1786474565]
 material = SubResource("ShaderMaterial_kwugt")
 layout_mode = 1
 anchors_preset = 15
@@ -372,6 +376,7 @@ offset_right = 282.0
 offset_bottom = 89.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("14_alvey")
 
 [connection signal="transfer_cam_to_player" from="." to="CameraPivot/SpringArm3D/CurrPlayerCam/Camera3D" method="_on_main_player_transfer_cam_to_player"]
 [connection signal="transfer_cam_to_vehicle" from="." to="CameraPivot/SpringArm3D/CurrPlayerCam/Camera3D" method="_on_main_player_transfer_cam_to_vehicle"]
